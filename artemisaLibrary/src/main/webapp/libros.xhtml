@@ -1,0 +1,438 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+    <title>Libros</title>
+    <link rel="icon" href="assets/iconoArtemisa.png" type="image/png" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          crossorigin="anonymous" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+            crossorigin="anonymous"></script>
+    <link id="tema-css" href="css/estiloClaro.css" rel="stylesheet" />
+</h:head>
+<h:body class="background">
+
+    <header>
+        <nav class="barraMenu navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="paginaprincipal.xhtml">
+                    <img src="assets/logoArtemisa.png" class="img-fluid logoArtemisaBlanco" alt="Logo" />
+                </a>
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                        aria-controls="navbarSupportedContent" aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 botonesMenu">
+                        <li class="nav-item"><a class="nav-link btnMenu" href="temario.xhtml">Temario</a></li>
+                        <li class="nav-item"><a class="nav-link btnMenu" href="problemas.xhtml">Problemas</a></li>
+                        <li class="nav-item"><a class="nav-link btnMenu" href="libros.xhtml">Libros</a></li>
+                        <li class="nav-item"><a class="nav-link btnMenu" href="links.xhtml">Links</a></li>
+                        <li class="nav-item"><a class="nav-link btnMenu" href="eventos.xhtml">Eventos</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle btnMenu" href="#" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">Más</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="https://domjudgeacademicueb.com/public">DomJudge</a></li>
+                                <li><a class="dropdown-item" href="https://www.codechef.com/">CodeChef</a></li>
+                                <li><a class="dropdown-item" href="https://vjudge.net/group/cuevadelprofdiego">VJudge</a></li>
+                                <li><a class="dropdown-item" href="https://onlinejudge.org/">Online Judge</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="botonesDerecha">
+
+                        <!-- Modal usuario ADMIN -->
+                        <h:panelGroup rendered="#{usuariosBean.usuarioLogueado.rol eq 'ADMIN'}">
+                            <button class="btnir" id="openUserModalBtn">Modificar Usuario</button>
+
+                            <div id="userModal" class="modal">
+                                <div class="modal-content">
+                                    <span class="close" id="closeUserModalBtn">&times;</span>
+                                    <h2>Modificar Usuario</h2>
+
+                                    <h:form id="formModificarUsuario" styleClass="formlibro">
+                                        <div class="input-group mb-3">
+                                            <span class="input-group-text">ID</span>
+                                            <h:inputText value="#{usuariosBean.usuarioSeleccionado.id}" styleClass="form-control" />
+                                            <h:commandButton value="Cargar"
+                                                             action="#{usuariosBean.buscarUsuarioPorId(usuariosBean.usuarioSeleccionado.id)}"
+                                                             update="formModificarUsuario"
+                                                             styleClass="btn btn-secondary" />
+                                        </div>
+                                        <div class="input-group mb-3">
+                                            <span class="input-group-text">Nombre</span>
+                                            <h:inputText value="#{usuariosBean.usuarioSeleccionado.nombre}" styleClass="form-control" />
+                                        </div>
+                                        <div class="input-group mb-3">
+                                            <span class="input-group-text">Usuario</span>
+                                            <h:inputText value="#{usuariosBean.usuarioSeleccionado.usuario}" styleClass="form-control" />
+                                        </div>
+                                        <div class="input-group mb-3">
+                                            <span class="input-group-text">Rol</span>
+                                            <h:inputText value="#{usuariosBean.usuarioSeleccionado.rol}" styleClass="form-control" />
+                                        </div>
+                                        <div class="input-group mb-3">
+                                            <span class="input-group-text">Correo</span>
+                                            <h:inputText value="#{usuariosBean.usuarioSeleccionado.email}" styleClass="form-control" />
+                                        </div>
+                                        <h:commandButton value="Guardar Cambios"
+                                                         action="#{usuariosBean.actualizarUsuario}"
+                                                         update=":formUsuarios :formModificarUsuario"
+                                                         styleClass="btn btn-success" />
+                                    </h:form>
+                                </div>
+                            </div>
+                        </h:panelGroup>
+
+                        <div class="form-check form-switch">
+                            <input class="form-check-input btnMenu" type="checkbox" role="switch" id="switchCheckChecked" checked="checked" />
+                            <label class="form-check-label btnMenu" for="switchCheckChecked"></label>
+                        </div>
+                        <a class="nav-link btnMenu btnUsuario">
+                            #{usuariosBean.usuarioLogueado.rol}
+                        </a>
+                        <h:form style="display:inline;">
+                            <h:commandLink action="#{usuariosBean.cerrarSesion}" styleClass="nav-link btnMenu">
+                                <img id="iconoLogout" src="assets/logOutClaro.png" class="img-fluid logOut" alt="Cerrar sesión" />
+                            </h:commandLink>
+                        </h:form>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <h:form id="formLibros">
+      <div class="container-fluid my-4">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
+                <ui:repeat value="#{libroBean.libros}" var="libro">
+                    <div class="col">
+                        <div class="card h-100 shadow-sm">
+                            <img src="#{libro.imagenPortada}" alt="#{libro.titulo}" class="card-img-top"
+                                 style="height: 300px; object-fit: cover;" />
+                            <div class="card-body text-center">
+                                <h5 class="card-title fw-bold">#{libro.titulo}</h5>
+                                <p class="card-text text-muted"><i>#{libro.autor} - #{libro.anio}</i></p>
+                                <p class="card-text text-muted"><i>id: #{libro.id}</i></p>
+                                <p class="card-text" style="font-size: 0.9rem; min-height: 60px;">#{libro.descripcion}</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 text-center">
+                                <a href="#{libro.enlaceOnline}" target="_blank" class="btn btn-success w-75">📖 Ver Online</a>
+                            </div>
+                        </div>
+                    </div>
+                </ui:repeat>
+            </div>
+        </div>
+        <p:dataTable id="tablaLibros" value="#{libroBean.libros}" var="libro" style="display:none">
+            <p:column headerText="Título">
+                <h:outputText value="#{libro.titulo}" />
+            </p:column>
+            <p:column headerText="Autor">
+                <h:outputText value="#{libro.autor}" />
+            </p:column>
+            <p:column headerText="Año">
+                <h:outputText value="#{libro.anio}" />
+            </p:column>
+            <p:column headerText="Descripción">
+                <h:outputText value="#{libro.descripcion}" />
+            </p:column>
+            <p:column headerText="Enlace">
+                <h:outputText value="#{libro.enlaceOnline}" />
+            </p:column>
+        </p:dataTable>
+    </h:form>
+
+    <h:panelGroup rendered="#{usuariosBean.usuarioLogueado.rol ne 'ESTUDIANTE'}">
+        <div class="contenedor-botones">
+            <p:commandButton value="Descargar PDF" icon="pi pi-file-pdf" styleClass="btndos">
+                <p:dataExporter type="pdf" target="tablaLibros" fileName="lista_libros" />
+            </p:commandButton>
+
+            <p:commandButton value="+ Subir libro"
+                             onclick="PF('createWidget').show(); return false;"
+                             styleClass="btndos btn-success" type="button"/>
+
+            <p:commandButton value="Eliminar"
+                             onclick="PF('deleteWidget').show(); return false;"
+                             styleClass="btndos btn-danger" type="button"/>
+
+            <p:commandButton value="Actualizar libro"
+                             onclick="PF('updateWidget').show(); return false;"
+                             styleClass="btndos btn-warning" type="button"/>
+        </div>
+    </h:panelGroup>
+    <br></br>
+
+    <!-- Crear -->
+    <p:dialog id="createDialog" widgetVar="createWidget" header="Nuevo Libro" modal="true" width="600">
+        <h:form id="formCrear">
+            <div class="input-group mb-3">
+                <span class="input-group-text">Título</span>
+                <h:inputText value="#{libroBean.libroNuevo.titulo}" styleClass="form-control"/>
+            </div>
+            <div class="input-group mb-3">
+                <span class="input-group-text">Autor</span>
+                <h:inputText value="#{libroBean.libroNuevo.autor}" styleClass="form-control"/>
+            </div>
+            <div class="input-group mb-3">
+                <span class="input-group-text">Año</span>
+                <h:inputText value="#{libroBean.libroNuevo.anio}" styleClass="form-control"/>
+            </div>
+            <div class="input-group mb-3">
+                <span class="input-group-text">Descripción</span>
+                <h:inputTextarea value="#{libroBean.libroNuevo.descripcion}" styleClass="form-control"/>
+            </div>
+            <div class="input-group mb-3">
+                <span class="input-group-text">URL</span>
+                <h:inputText value="#{libroBean.libroNuevo.enlaceOnline}" styleClass="form-control"/>
+            </div>
+            <div class="input-group mb-3">
+                <span class="input-group-text">Imagen</span>
+                <h:inputText value="#{libroBean.libroNuevo.imagenPortada}" styleClass="form-control"/>
+            </div>
+            <h:commandButton value="Guardar"
+                             action="#{libroBean.crearLibro}"
+                             update=":formLibros"
+                             styleClass="btn btn-success"/>
+        </h:form>
+    </p:dialog>
+
+    <!-- Eliminar -->
+    <p:dialog id="deleteDialog" widgetVar="deleteWidget" header="Eliminar Libro" modal="true" width="400">
+        <h:form id="formEliminar">
+            <div class="input-group mb-3">
+                <span class="input-group-text">ID</span>
+                <h:inputText value="#{libroBean.idEliminar}" styleClass="form-control"/>
+            </div>
+            <h:commandButton value="Eliminar"
+                             action="#{libroBean.eliminarLibroPorId}"
+                             update=":formLibros"
+                             styleClass="btn btn-danger"/>
+        </h:form>
+    </p:dialog>
+
+    <!-- Actualizar -->
+    <p:dialog id="updateDialog" widgetVar="updateWidget" header="Actualizar Libro" modal="true" width="600">
+        <h:form id="formActualizar">
+            <!-- Paso 1 -->
+            <div class="input-group mb-3">
+                <span class="input-group-text">ID</span>
+                <h:inputText value="#{libroBean.libroSeleccionado.id}" styleClass="form-control"/>
+                <h:commandButton value="Cargar"
+                                 action="#{libroBean.buscarLibroPorId(libroBean.libroSeleccionado.id)}"
+                                 update=":formActualizar"
+                                 styleClass="btn btn-secondary"/>
+            </div>
+            <!-- Paso 2 -->
+            <h:panelGroup rendered="#{not empty libroBean.libroSeleccionado and not empty libroBean.libroSeleccionado.id}">
+                <div class="input-group mb-3">
+                    <span class="input-group-text">Título</span>
+                    <h:inputText value="#{libroBean.libroSeleccionado.titulo}" styleClass="form-control"/>
+                </div>
+                <div class="input-group mb-3">
+                    <span class="input-group-text">Autor</span>
+                    <h:inputText value="#{libroBean.libroSeleccionado.autor}" styleClass="form-control"/>
+                </div>
+                <div class="input-group mb-3">
+                    <span class="input-group-text">Año</span>
+                    <h:inputText value="#{libroBean.libroSeleccionado.anio}" styleClass="form-control"/>
+                </div>
+                <div class="input-group mb-3">
+                    <span class="input-group-text">Descripción</span>
+                    <h:inputTextarea value="#{libroBean.libroSeleccionado.descripcion}" styleClass="form-control"/>
+                </div>
+                <div class="input-group mb-3">
+                    <span class="input-group-text">URL</span>
+                    <h:inputText value="#{libroBean.libroSeleccionado.enlaceOnline}" styleClass="form-control"/>
+                </div>
+                <div class="input-group mb-3">
+                    <span class="input-group-text">Imagen</span>
+                    <h:inputText value="#{libroBean.libroSeleccionado.imagenPortada}" styleClass="form-control"/>
+                </div>
+                <h:commandButton value="Actualizar"
+                                 action="#{libroBean.actualizarLibro}"
+                                 update=":formLibros"
+                                 styleClass="btn btn-primary"/>
+            </h:panelGroup>
+        </h:form>
+    </p:dialog>
+
+    <footer class="footertxt border-top">
+        <div class="row">
+            <div class="text-center">Desarrollado por Felipe Acosta, Nataly Manrique, Santiago Muñoz y Gabriela Poveda.</div>
+        </div>
+        <div class="row">
+            <div class="text-center">
+                Proyecto Artemisa 2025
+                <a href="https://github.com/roca12/ArtemisaAngular">
+                    <img id="iconoGithub" src="assets/githubIconClaro.png"
+                         alt="GitHub Icon" class="iconGH tam-2x" width="32" height="32" />
+                </a>
+            </div>
+        </div>
+    </footer>
+
+
+    <script type="text/javascript">
+//<![CDATA[
+document.addEventListener("DOMContentLoaded", function () {
+    // Tema oscuro / claro
+    var switchTema = document.getElementById("switchCheckChecked");
+    var linkTema = document.getElementById("tema-css");
+    var iconoGithub = document.getElementById("iconoGithub");
+    var iconoLogout = document.getElementById("iconoLogout");
+
+    function aplicarTema(modo) {
+        if (modo === "oscuro") {
+            linkTema.href = "css/estiloOscuro.css";
+            if (iconoGithub) iconoGithub.src = "assets/githubIconOscuro.png";
+            if (iconoLogout) iconoLogout.src = "assets/logOutOscuro.png";
+            if (switchTema) switchTema.checked = false;
+        } else {
+            linkTema.href = "css/estiloClaro.css";
+            if (iconoGithub) iconoGithub.src = "assets/githubIconClaro.png";
+            if (iconoLogout) iconoLogout.src = "assets/logOutClaro.png";
+            if (switchTema) switchTema.checked = true;
+        }
+        localStorage.setItem("tema", modo);
+    }
+
+    var temaGuardado = localStorage.getItem("tema");
+    aplicarTema(temaGuardado || "claro");
+
+    if (switchTema) {
+        switchTema.addEventListener("change", function () {
+            aplicarTema(switchTema.checked ? "claro" : "oscuro");
+        });
+    }
+
+    // Modal modificar usuario
+    var openUserModalBtn = document.getElementById("openUserModalBtn");
+    var userModal = document.getElementById("userModal");
+    var closeUserModalBtn = document.getElementById("closeUserModalBtn");
+
+    if (openUserModalBtn && userModal && closeUserModalBtn) {
+        openUserModalBtn.onclick = function () {
+            userModal.style.display = "block";
+        };
+        closeUserModalBtn.onclick = function () {
+            userModal.style.display = "none";
+        };
+        window.addEventListener("click", function (event) {
+            if (event.target === userModal) {
+                userModal.style.display = "none";
+            }
+        });
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") {
+                userModal.style.display = "none";
+            }
+        });
+    }
+    // Funciones de validación
+    function mostrarError(input, mensaje) {
+        var msg = input.nextElementSibling;
+        if (!msg || !msg.classList.contains("error-msg")) {
+            msg = document.createElement("span");
+            msg.classList.add("error-msg");
+            msg.style.color = "red";
+            msg.style.display = "block";
+            input.insertAdjacentElement("afterend", msg);
+        }
+        msg.textContent = mensaje;
+    }
+
+    function limpiarError(input) {
+        var msg = input.nextElementSibling;
+        if (msg && msg.classList.contains("error-msg")) {
+            msg.textContent = "";
+        }
+    }
+
+    function esTextoValido(valor) {
+        var soloEspacios = valor.trim().length === 0;
+        var soloNumeros = /^[0-9]+$/.test(valor);
+        var soloEspeciales = /^[^A-Za-z0-9]+$/.test(valor);
+        var especialYNumero = /^([^A-Za-z0-9][0-9]|[0-9][^A-Za-z0-9])$/.test(valor);
+
+        return !(soloEspacios || soloNumeros || soloEspeciales||especialYNumero);
+    }
+
+    function esNumeroValido(valor) {
+    	
+        return /^[0-9]+$/.test(valor.trim());
+    }
+
+    function esUrlValida(valor) {
+        var soloEspacios = valor.trim().length === 0;
+        var soloNumeros = /^[0-9]+$/.test(valor);
+        var soloEspeciales = /^[^A-Za-z0-9]+$/.test(valor);
+        var especialYNumero = /^([^A-Za-z0-9][0-9]|[0-9][^A-Za-z0-9])$/.test(valor);
+
+        return !(soloEspacios || soloNumeros || soloEspeciales||especialYNumero);
+    }
+
+    // Aplicar validaciones en formularios
+    function aplicarValidaciones(formId) {
+        var form = document.getElementById(formId);
+        if (!form) return;
+
+        var campos = form.querySelectorAll(".form-control");
+        if (campos.length < 5) return;
+
+        form.addEventListener("submit", function (event) {
+            var errores = false;
+
+            // Título
+            if (!esTextoValido(campos[1].value)) {
+                mostrarError(campos[1], "El título debe contener texto válido.");
+                errores = true;
+            } else limpiarError(campos[1]);
+
+            // Autor
+            if (!esTextoValido(campos[2].value)) {
+                mostrarError(campos[2], "El autor debe contener texto válido.");
+                errores = true;
+            } else limpiarError(campos[2]);
+
+            // Año
+            if (!esNumeroValido(campos[3].value)) {
+                mostrarError(campos[3], "El año solo puede contener números.");
+                errores = true;
+            } else limpiarError(campos[3]);
+
+            // Descripción
+            if (!esTextoValido(campos[4].value)) {
+                mostrarError(campos[4], "La descripción debe contener texto válido.");
+                errores = true;
+            } else limpiarError(campos[4]);
+
+            // URL
+            if (!esUrlValida(campos[5].value)) {
+                mostrarError(campos[5], "La URL no puede estar vacía ni ser solo números o símbolos.");
+                errores = true;
+            } else limpiarError(campos[5]);
+
+            if (errores) {
+                event.preventDefault();
+            }
+        });
+    }
+
+    aplicarValidaciones("formCrear");
+    aplicarValidaciones("formActualizar");
+});
+//]]>
+</script>
+</h:body>
+</html>

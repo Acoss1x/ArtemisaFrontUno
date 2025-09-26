@@ -1,0 +1,424 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:p="http://primefaces.org/ui">
+<h:head>
+	<meta http-equiv="Content-Type"
+		content="application/xhtml+xml; charset=UTF-8" />
+	<title>Biblioteca Artemisa | Eventos</title>
+	<link rel="icon" href="assets/iconoArtemisa.png" type="image/png" />
+	<link
+		href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+		rel="stylesheet" />
+	<link
+		href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+		rel="stylesheet"
+		integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+		crossorigin="anonymous" />
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+		crossorigin="anonymous"></script>
+	<link id="tema-css" href="css/estiloClaro.css" rel="stylesheet" />
+</h:head>
+<body class="background">
+
+<header> 
+<nav class="barraMenu navbar navbar-expand-lg">
+	<div class="container-fluid">
+		<a class="navbar-brand" href="paginaprincipal.xhtml"> 
+            <img src="assets/logoArtemisa.png" class="img-fluid logoArtemisaBlanco" alt="Logo" />
+		</a>
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+			data-bs-target="#navbarSupportedContent"
+			aria-controls="navbarSupportedContent" aria-expanded="false"
+			aria-label="Toggle navigation">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+
+		<div class="collapse navbar-collapse" id="navbarSupportedContent">
+			<ul class="navbar-nav me-auto mb-2 mb-lg-0 botonesMenu">
+				<li class="nav-item"><a class="nav-link btnMenu" href="temario.xhtml">Temario</a></li>
+				<li class="nav-item"><a class="nav-link btnMenu" href="problemas.xhtml">Problemas</a></li>
+				<li class="nav-item"><a class="nav-link btnMenu" href="libros.xhtml">Libros</a></li>
+				<li class="nav-item"><a class="nav-link btnMenu" href="links.xhtml">Links</a></li>
+				<li class="nav-item"><a class="nav-link btnMenu" href="eventos.xhtml">Eventos</a></li>
+				<li class="nav-item dropdown"><a class="nav-link dropdown-toggle btnMenu" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Más</a>
+					<ul class="dropdown-menu">
+						<li><a class="dropdown-item" href="https://domjudgeacademicueb.com/public">DomJudge</a></li>
+						<li><a class="dropdown-item" href="https://www.codechef.com/">CodeChef</a></li>
+						<li><a class="dropdown-item" href="https://vjudge.net/group/cuevadelprofdiego">VJudge</a></li>
+						<li><a class="dropdown-item" href="https://onlinejudge.org/">Online Judge</a></li>
+					</ul>
+                </li>
+			</ul>
+
+			<div class="botonesDerecha">
+				<h:panelGroup rendered="#{usuariosBean.usuarioLogueado.rol eq 'ADMIN'}">
+                    <button class="btnir" id="openUserModalBtn">Modificar Usuario</button>
+					<div id="userModal" class="modal">
+						<div class="modal-content">
+							<span class="close" id="closeUserModalBtn">&times;</span>
+							<form id="formModificarUsuario" class="formlibro">
+								<h2>Modificar Usuario</h2>
+								<div class="input-group">
+									<span class="input-group-text">Nombre</span> 
+                                    <input type="text" class="form-control" name="nombre" placeholder="Nombre del usuario" />
+								</div>
+								<div class="input-group">
+									<span class="input-group-text">Usuario</span> 
+                                    <input type="email" class="form-control" name="correo" placeholder="Correo electrónico" />
+								</div>
+								<div class="input-group">
+									<span class="input-group-text">Rol</span> 
+                                    <input type="text" class="form-control" name="rol" placeholder="Ej. Administrador" />
+								</div>
+								<div class="input-group">
+									<span class="input-group-text">Correo</span> 
+                                    <input type="password" class="form-control" name="contrasena" placeholder="Nueva contraseña" />
+								</div>
+								<button type="submit" class="btn">Guardar Cambios</button>
+							</form>
+						</div>
+					</div>
+				</h:panelGroup>
+
+				<div class="form-check form-switch">
+					<input class="form-check-input btnMenu" type="checkbox"
+						role="switch" id="switchCheckChecked" checked="checked" /> 
+                    <label class="form-check-label btnMenu" for="switchCheckChecked"></label>
+				</div>
+
+				<a class="nav-link btnMenu btnUsuario">
+					#{usuariosBean.usuarioLogueado.rol} 
+                </a> 
+                <a href="index.xhtml" class="nav-link btnMenu"> 
+                    <img id="iconoLogout" src="assets/logOutClaro.png" class="img-fluid logOut" alt="Cerrar sesión" />
+				</a>
+			</div>
+		</div>
+	</div>
+</nav> 
+</header>
+
+<h:form id="formCalendar">
+	<p:growl id="messages" showDetail="true" />
+	<div style="display: flex; justify-content: center; margin-top: 20px;">
+		<p:schedule id="eventSchedule" value="#{eventoBean.eventModel}"
+			widgetVar="myschedule" locale="es" timeZone="America/Bogota"
+			view="month" style="width:800px; height:500px; font-size:13px;">
+			<p:ajax event="eventSelect" listener="#{eventoBean.onEventSelect}"
+				update="eventDialog" oncomplete="PF('eventDialogWidget').show()" />
+		</p:schedule>
+	</div>
+</h:form>
+
+<h:form id="formEventos">
+    <p:dataTable id="tablaEventos" value="#{eventoBean.eventos}" var="e" style="display:none" emptyMessage="" rows="9999">
+        <p:column headerText="Título"><h:outputText value="#{e.titulo}" /></p:column>
+        <p:column headerText="Descripción"><h:outputText value="#{e.descripcion}" /></p:column>
+        <p:column headerText="Fecha"><h:outputText value="#{e.fechaFormateada}" /></p:column>
+        <p:column headerText="Link"><h:outputText value="#{e.url}" /></p:column>
+    </p:dataTable>
+<br/>
+    <h:panelGroup rendered="#{usuariosBean.usuarioLogueado.rol ne 'ESTUDIANTE'}">
+        <div class="contenedor-botones">
+            <p:commandButton value="Descargar PDF" icon="pi pi-file-pdf" styleClass="btndos">
+                <p:dataExporter type="pdf" target="tablaEventos" fileName="eventos" pageOnly="true" selectionOnly="false" />
+            </p:commandButton>
+
+            <button class="btn btn-success" id="openCreateModalBtn" type="button">+ Subir evento</button>
+            <button class="btn btn-danger" id="openDeleteModalBtn" type="button">Eliminar</button>
+            <button class="btn btn-warning" id="openUpdateModalBtn" type="button">Actualizar evento</button>
+        </div>
+    </h:panelGroup>
+</h:form>
+    <br/>
+<p:dialog id="eventDialog" widgetVar="eventDialogWidget" header="Detalles del evento" modal="true" resizable="false">
+    <h:panelGrid columns="2" cellpadding="5">
+        <h:outputLabel value="Título:" /><h:outputText value="#{eventoBean.eventoSeleccionado.titulo}" />
+        <h:outputLabel value="Descripción:" /><h:outputText value="#{eventoBean.eventoSeleccionado.descripcion}" />
+        <h:outputLabel value="id:" /><h:outputText value="#{eventoBean.eventoSeleccionado.id}" />
+        <h:outputLabel value="Fecha:" /><h:outputText value="#{eventoBean.startDateFormatted}" />
+        <h:outputLabel value="Link:" /><h:outputLink value="#{eventoBean.eventoUrl}" target="_blank">Ir al evento</h:outputLink>
+    </h:panelGrid>
+</p:dialog>
+
+<!-- Modal crear -->
+<div id="myModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeModalBtn">&#215;</span>
+        <h2>Agrega tu evento</h2>
+        <div class="input-group mb-3">
+            <h:form id="formCrearEvento">
+                <div class="input-group mb-3">
+                    <span class="input-group-text">Título</span>
+                    <h:inputText value="#{eventoBean.eventoNuevo.titulo}" styleClass="form-control" />
+                </div>
+                <div class="input-group mb-3">
+                    <span class="input-group-text">Descripción</span>
+                    <h:inputTextarea value="#{eventoBean.eventoNuevo.descripcion}" styleClass="form-control" />
+                </div>
+                <div class="input-group mb-3">
+                    <span class="input-group-text">Fecha Inicio</span>
+                    <p:datePicker value="#{eventoBean.eventoNuevo.fechaInicio}" pattern="dd/MM/yyyy HH:mm" showTime="true" hourFormat="24" styleClass="form-control" />
+                </div>
+                <div class="input-group mb-3">
+                    <span class="input-group-text">URL</span>
+                    <h:inputText value="#{eventoBean.eventoNuevo.url}" styleClass="form-control" />
+                </div>
+                <h:commandButton value="Guardar" action="#{eventoBean.crearEvento}" update=":formCalendar:eventSchedule :messages" styleClass="btn btn-success" />
+            </h:form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal eliminar -->
+<div id="deleteModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close" id="closeDeleteModalBtn">&#215;</span>
+        <h2>Elimina tu evento</h2>
+        <div class="input-group mb-3">
+            <h:form id="formEliminarEvento">
+                <div class="input-group mb-3">
+                    <span class="input-group-text">ID del evento</span>
+                    <h:inputText value="#{eventoBean.idEliminar}" styleClass="form-control" />
+                </div>
+                <h:commandButton value="Eliminar" action="#{eventoBean.eliminarEventoPorId}" update=":formCalendar:eventSchedule :messages" styleClass="btn btn-danger" />
+            </h:form>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="updateModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close" id="closeUpdateModalBtn">&#215;</span>
+        <h2>Actualiza el evento</h2>
+        <h:form id="formActualizarEvento">
+            <div class="input-group mb-3">
+                <span class="input-group-text">ID del evento</span>
+                <h:inputText value="#{eventoBean.idActualizar}" styleClass="form-control" />
+                <h:commandButton value="Cargar" 
+    action="#{eventoBean.buscarEventoPorId(eventoBean.idActualizar)}" 
+    update=":formActualizarEvento:eventoPanel" />
+            </div>
+            <h:panelGroup rendered="#{not empty eventoBean.eventoSeleccionado}">
+                <div class="input-group mb-3">
+                    <span class="input-group-text">Título</span>
+                    <h:inputText value="#{eventoBean.eventoSeleccionado.titulo}" styleClass="form-control" />
+                </div>
+                <div class="input-group mb-3">
+                    <span class="input-group-text">Descripción</span>
+                    <h:inputTextarea value="#{eventoBean.eventoSeleccionado.descripcion}" styleClass="form-control" />
+                </div>
+                <div class="input-group mb-3">
+                    <span class="input-group-text">Fecha</span>
+    <p:datePicker value="#{eventoBean.eventoSeleccionado.fechaInicio}" 
+              pattern="dd/MM/yyyy HH:mm"
+              showTime="true" 
+              hourFormat="24" 
+              styleClass="form-control"/>
+
+                    
+                </div>
+                <div class="input-group mb-3">
+                    <span class="input-group-text">URL</span>
+                    <h:inputText value="#{eventoBean.eventoSeleccionado.url}" styleClass="form-control" />
+                </div>
+                <h:commandButton value="Actualizar" action="#{eventoBean.actualizarEvento}" update=":formCalendar:eventSchedule :messages" styleClass="btn btn-primary" />
+            </h:panelGroup>
+        </h:form>
+    </div>
+</div>
+
+<footer class="footertxt border-top">
+	<div class="row">
+		<div class="text-center">Desarrollado por Felipe Acosta, Nataly Manrique, Santiago Muñoz y Gabriela Poveda.</div>
+	</div>
+	<div class="row">
+		<div class="text-center">
+			Proyecto Artemisa 2025 
+            <a href="https://github.com/roca12/ArtemisaAngular"> 
+                <img id="iconoGithub" src="assets/githubIconClaro.png" alt="GitHub Icon" class="iconGH tam-2x" width="32" height="32" />
+            </a>
+		</div>
+	</div>
+</footer>
+	<script type="text/javascript">
+//<![CDATA[
+document.addEventListener("DOMContentLoaded", function() {
+    const switchTema = document.getElementById('switchCheckChecked');
+    const linkTema = document.getElementById('tema-css');
+    const iconoGithub = document.getElementById('iconoGithub');
+    const iconoLogout = document.getElementById('iconoLogout');
+
+    const temaGuardado = localStorage.getItem('tema');
+
+    if (temaGuardado === 'oscuro') {
+        linkTema.href = 'css/estiloOscuro.css';
+        iconoGithub.src = 'assets/githubIconOscuro.png';
+        iconoLogout.src = 'assets/logOutOscuro.png';
+        switchTema.checked = false;
+    } else {
+        linkTema.href = 'css/estiloClaro.css';
+        iconoGithub.src = 'assets/githubIconClaro.png';
+        iconoLogout.src = 'assets/logOutClaro.png';
+        switchTema.checked = true;
+    }
+
+    switchTema.addEventListener('change', function() {
+        if (switchTema.checked) {
+            linkTema.href = 'css/estiloClaro.css';
+            iconoGithub.src = 'assets/githubIconClaro.png';
+            iconoLogout.src = 'assets/logOutClaro.png';
+            localStorage.setItem('tema', 'claro');
+        } else {
+            linkTema.href = 'css/estiloOscuro.css';
+            iconoGithub.src = 'assets/githubIconOscuro.png';
+            iconoLogout.src = 'assets/logOutOscuro.png';
+            localStorage.setItem('tema', 'oscuro');
+        }
+    });
+
+    // ===============================
+    // FUNCIONES DE VALIDACIÓN
+    // ===============================
+    function mostrarError(input, mensaje) {
+        let msg = input.nextElementSibling;
+        if (!msg || !msg.classList.contains("error-msg")) {
+            msg = document.createElement("span");
+            msg.classList.add("error-msg");
+            msg.style.color = "red";
+            msg.style.display = "block";
+            input.insertAdjacentElement("afterend", msg);
+        }
+        msg.textContent = mensaje;
+    }
+
+    function limpiarError(input) {
+        let msg = input.nextElementSibling;
+        if (msg && msg.classList.contains("error-msg")) {
+            msg.textContent = "";
+        }
+    }
+
+    function esTextoValido(valor) {
+        let soloEspacios = valor.trim().length === 0;
+        let soloNumeros = /^[0-9]+$/.test(valor);
+        let soloEspeciales = /^[^A-Za-z0-9]+$/.test(valor);
+        return !(soloEspacios || soloNumeros || soloEspeciales);
+    }
+
+    function esUrlValida(valor) {
+        let soloEspacios = valor.trim().length === 0;
+        let soloNumeros = /^[0-9]+$/.test(valor);
+        let soloEspeciales = /^[^A-Za-z0-9]+$/.test(valor);
+        return !(soloEspacios || soloNumeros || soloEspeciales);
+    }
+
+    function aplicarValidaciones(formId) {
+        const form = document.getElementById(formId);
+        if (!form) return;
+
+        let campos = form.querySelectorAll(".form-control, textarea.form-control");
+
+     // Si es el formulario de actualizar, el primer campo es ID y no se valida
+     if (formId === "formActualizarEvento") {
+         campos = Array.from(campos).slice(1); 
+     }
+
+     if (campos.length < 3) return; // seguridad
+
+        form.addEventListener("submit", function(event) {
+            let errores = false;
+
+            // Título
+            if (!esTextoValido(campos[0].value)) {
+                mostrarError(campos[0], "El título debe contener texto válido.");
+                errores = true;
+            } else limpiarError(campos[0]);
+
+            // Descripción
+            if (!esTextoValido(campos[1].value)) {
+                mostrarError(campos[1], "La descripción debe contener texto válido.");
+                errores = true;
+            } else limpiarError(campos[1]);
+
+            // Fecha inicio → sin validación (campos[2])
+
+            // URL
+            if (!esUrlValida(campos[3].value)) {
+                mostrarError(campos[3], "La URL no puede estar vacía ni ser solo números o símbolos.");
+                errores = true;
+            } else limpiarError(campos[3]);
+
+            if (errores) {
+                event.preventDefault();
+            }
+        });
+    }
+
+    aplicarValidaciones("formCrearEvento");
+    aplicarValidaciones("formActualizarEvento");
+
+    // ===============================
+    // (aquí siguen tus modales tal cual)
+    // ===============================
+
+    // Modal crear evento
+    var openCreateModalBtn = document.getElementById("openCreateModalBtn");
+    var closeModalBtn = document.getElementById("closeModalBtn");
+    var myModal = document.getElementById("myModal");
+
+    if (openCreateModalBtn && closeModalBtn && myModal) {
+        openCreateModalBtn.onclick = function() { myModal.style.display = "block"; };
+        closeModalBtn.onclick = function() { myModal.style.display = "none"; };
+        window.onclick = function(event) { if (event.target == myModal) myModal.style.display = "none"; };
+    }
+
+    // Modal eliminar evento
+    var openDeleteModalBtn = document.getElementById("openDeleteModalBtn");
+    var closeDeleteModalBtn = document.getElementById("closeDeleteModalBtn");
+    var deleteModal = document.getElementById("deleteModal");
+
+    if (openDeleteModalBtn && closeDeleteModalBtn && deleteModal) {
+        openDeleteModalBtn.onclick = function() { deleteModal.style.display = "block"; };
+        closeDeleteModalBtn.onclick = function() { deleteModal.style.display = "none"; };
+        window.addEventListener("click", function(event) { if (event.target === deleteModal) deleteModal.style.display = "none"; });
+    }
+
+ // Modal actualizar evento
+    var openUpdateModalBtn = document.getElementById("openUpdateModalBtn");
+    var updateModal = document.getElementById("updateModal");
+    var closeUpdateModalBtn = document.getElementById("closeUpdateModalBtn");
+
+    if (openUpdateModalBtn && updateModal && closeUpdateModalBtn) {
+        openUpdateModalBtn.onclick = function() { updateModal.style.display = "block"; };
+        closeUpdateModalBtn.onclick = function() { updateModal.style.display = "none"; };
+        window.addEventListener("click", function(event) {
+            if (event.target === updateModal) updateModal.style.display = "none";
+        });
+    }
+
+    // Modal modificar usuario
+    var openUserModalBtn = document.getElementById("openUserModalBtn");
+    var userModal = document.getElementById("userModal");
+    var closeUserModalBtn = document.getElementById("closeUserModalBtn");
+
+    if (openUserModalBtn && userModal && closeUserModalBtn) {
+        openUserModalBtn.onclick = function() { userModal.style.display = "block"; };
+        closeUserModalBtn.onclick = function() { userModal.style.display = "none"; };
+        window.addEventListener("click", function(event) { if (event.target === userModal) userModal.style.display = "none"; });
+        document.addEventListener("keydown", function(e) { if (e.key === "Escape") userModal.style.display = "none"; });
+    }
+});
+//]]>
+</script>
+
+
+</body>
+</html>

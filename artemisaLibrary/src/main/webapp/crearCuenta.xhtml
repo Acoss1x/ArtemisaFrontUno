@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xml:lang="es" lang="es">
+<h:head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <title>Crear cuenta | Biblioteca Artemisa</title>
+  <link rel="icon" href="assets/iconoArtemisa.png" type="image/png" />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+    crossorigin="anonymous"
+  />
+  <link id="tema-css" href="css/estiloClaro.css" rel="stylesheet" />
+</h:head>
+<h:body class="background">
+  <header>
+    <nav class="barraMenu navbar navbar-expand-lg">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="">
+          <img
+            src="assets/logoArtemisa.png"
+            class="img-fluid logoArtemisaBlanco"
+            alt="Logo"
+          />
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 botonesMenu">
+            <li class="nav-item">
+              <a class="nav-link btnMenu #{empty usuariosBean.usuarioLogueado ? 'disabled' : ''}"
+                 href="#{empty usuariosBean.usuarioLogueado ? '#' : 'problemas.xhtml'}">Problemas</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link btnMenu #{empty usuariosBean.usuarioLogueado ? 'disabled' : ''}"
+                 href="#{empty usuariosBean.usuarioLogueado ? '#' : 'libros.xhtml'}">Libros</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link btnMenu #{empty usuariosBean.usuarioLogueado ? 'disabled' : ''}"
+                 href="#{empty usuariosBean.usuarioLogueado ? '#' : 'links.xhtml'}">Links</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link btnMenu #{empty usuariosBean.usuarioLogueado ? 'disabled' : ''}"
+                 href="#{empty usuariosBean.usuarioLogueado ? '#' : 'eventos.xhtml'}">Eventos</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle btnMenu"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >Más</a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="https://domjudgeacademicueb.com/public">DomJudge</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="https://www.codechef.com/">CodeChef</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="https://vjudge.net/group/cuevadelprofdiego">VJudge</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="https://onlinejudge.org/">Online Judge</a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+          <div class="botonesDerecha">
+            <div class="form-check form-switch">
+              <input
+                class="form-check-input btnMenu"
+                type="checkbox"
+                role="switch"
+                id="switchCheckChecked"
+                checked="checked"
+              />
+              <label
+                class="form-check-label btnMenu"
+                for="switchCheckChecked"
+              ></label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <div class="cardInicioSesion">
+    <div class="rowInicioSesion">
+      <div
+        class="col-left hero-section d-flex align-items-center justify-content-center text-center text-white"
+        style="background-image: url('assets/login.jpg'); background-size: cover; background-position: center;"
+      >
+        <h2>¡Únete a Artemisa!</h2>
+        <p>
+          Crea tu cuenta para comenzar a explorar el mundo de la programación.
+        </p>
+      </div>
+      <div class="col-right">
+        <h:form enctype="multipart/form-data">
+  <h:messages globalOnly="true" layout="table" style="color:red;" />
+
+  <h:panelGrid columns="2" cellpadding="5">
+
+    <h:outputLabel for="usuario" value="Usuario:" />
+    <h:inputText id="usuario" value="#{usuariosBean.usuarioNuevo.usuario}" required="true" />
+
+    <h:outputLabel for="nombre" value="Nombre completo:" />
+    <h:inputText id="nombre" value="#{usuariosBean.usuarioNuevo.nombre}" required="true" />
+
+    <h:outputLabel for="email" value="Correo electrónico:" />
+    <h:inputText id="email" value="#{usuariosBean.usuarioNuevo.email}" required="true" />
+
+    <h:outputLabel for="rol" value="Rol:" />
+    <h:selectOneMenu id="rol" value="#{usuariosBean.usuarioNuevo.rol}">
+      <f:selectItem itemValue="ESTUDIANTE" itemLabel="Estudiante" />
+      <f:selectItem itemValue="ADMIN" itemLabel="Administrador" />
+      <f:selectItem itemValue="PROFESOR" itemLabel="Profesor" />
+    </h:selectOneMenu>
+
+    <h:outputLabel for="inputPassword" value="Contraseña:" />
+    <h:inputSecret id="inputPassword" value="#{usuariosBean.usuarioNuevo.contrasena}" required="true" />
+
+    <h:outputLabel for="inputConfirmPassword" value="Confirmar contraseña:" />
+    <h:inputSecret id="inputConfirmPassword" value="#{usuariosBean.confirmarContrasena}" required="true" />
+
+    <h:outputLabel for="fotoPerfil" value="Foto de perfil:" />
+    <p:fileUpload id="fotoPerfil" value="#{usuariosBean.fotoPerfil}" mode="simple" />
+
+    <h:commandButton value="Crear cuenta" action="#{usuariosBean.crearUsuario}" styleClass="btn btn-primary"/>
+  </h:panelGrid>
+</h:form>
+
+        
+      </div>
+    </div>
+  </div>
+  <footer class="footertxt border-top mt-5">
+    <div class="row">
+      <div class="text-center">
+        Desarrollado por Felipe Acosta, Nataly Manrique, Santiago Muñoz y Gabriela Poveda.
+      </div>
+    </div>
+    <div class="row">
+      <div class="text-center">
+        Proyecto Artemisa 2025
+        <a href="https://github.com/roca12/ArtemisaAngular">
+          <img
+            id="iconoGithub"
+            src="assets/githubIcon.png"
+            alt="GitHub Icon"
+            class="iconGH tam-2x"
+            width="32"
+            height="32"
+          />
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script type="text/javascript">
+// <![CDATA[
+document.addEventListener("DOMContentLoaded", function () {
+  
+  // ==============================
+  // Cambio de tema
+  // ==============================
+  var switchTema = document.getElementById('switchCheckChecked');
+  var linkTema = document.getElementById('tema-css');
+  var iconoGithub = document.getElementById('iconoGithub');
+  var iconoLogout = document.querySelector('.logOut');
+  var temaGuardado = localStorage.getItem('tema');
+
+  if (temaGuardado === 'oscuro') {
+    linkTema.href = 'css/estiloOscuro.css';
+    iconoGithub.src = 'assets/githubIconOscuro.png';
+    if (iconoLogout) {
+      iconoLogout.src = 'assets/logOutOscuro.png';
+    }
+    switchTema.checked = false;
+  } else {
+    linkTema.href = 'css/estiloClaro.css';
+    iconoGithub.src = 'assets/githubIconClaro.png';
+    if (iconoLogout) {
+      iconoLogout.src = 'assets/logOutClaro.png';
+    }
+    switchTema.checked = true;
+  }
+
+  switchTema.addEventListener('change', function () {
+    if (switchTema.checked) {
+      linkTema.href = 'css/estiloClaro.css';
+      iconoGithub.src = 'assets/githubIconClaro.png';
+      if (iconoLogout) {
+        iconoLogout.src = 'assets/logOutClaro.png';
+      }
+      localStorage.setItem('tema', 'claro');
+    } else {
+      linkTema.href = 'css/estiloOscuro.css';
+      iconoGithub.src = 'assets/githubIconOscuro.png';
+      if (iconoLogout) {
+        iconoLogout.src = 'assets/logOutOscuro.png';
+      }
+      localStorage.setItem('tema', 'oscuro');
+    }
+  });
+
+  // ==============================
+  // Validaciones de formulario
+  // ==============================
+  var form = document.querySelector("form");
+
+  var usuarioInput = document.querySelector("[id$='usuario']");
+  var nombreInput = document.querySelector("[id$='nombre']");
+  var emailInput = document.querySelector("[id$='email']");
+  var passwordInput = document.querySelector("[id$='inputPassword']");
+  var confirmPasswordInput = document.querySelector("[id$='inputConfirmPassword']");
+
+
+  // Función para mostrar errores
+  function mostrarError(input, mensaje) {
+    var msg = input.nextElementSibling;
+    if (!msg || !msg.classList.contains("error-msg")) {
+      msg = document.createElement("span");
+      msg.classList.add("error-msg");
+      msg.style.color = "red";
+      input.insertAdjacentElement("afterend", msg);
+    }
+    msg.textContent = mensaje;
+  }
+
+  function limpiarError(input) {
+    var msg = input.nextElementSibling;
+    if (msg && msg.classList.contains("error-msg")) {
+      msg.textContent = "";
+    }
+  }
+
+  // Validaciones específicas
+  function validarUsuario(usuario) {
+    if (usuario.trim() === "") return "El usuario es obligatorio";
+    if (/\s/.test(usuario)) return "El usuario no puede tener espacios";
+    if (/^\d+$/.test(usuario)) return "El usuario no puede ser solo números";
+    return "";
+  }
+
+  function validarNombre(nombre) {
+    if (nombre.trim() === "") return "El nombre es obligatorio";
+    if (!/^[A-Za-zÁÉÍÓÚáéíóúÑñ ]+$/.test(nombre)) return "El nombre solo puede contener letras y espacios";
+    return "";
+  }
+
+  function validarEmail(email) {
+    var regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (email.trim() === "") return "El correo es obligatorio";
+    if (!regex.test(email)) return "Formato de correo no válido";
+    return "";
+  }
+
+  function validarPassword(password) {
+    if (password.length < 8) return "La contraseña debe tener al menos 8 caracteres";
+    if (!/[A-Z]/.test(password)) return "Debe incluir al menos una letra mayúscula";
+    if (!/[!@#$%^&*(),.?\":{}|<>]/.test(password)) return "Debe incluir un carácter especial";
+    return "";
+  }
+
+  // Evento submit
+  if (form) {
+    form.addEventListener("submit", function (event) {
+      var errores = false;
+
+      // Usuario
+      var errUsuario = validarUsuario(usuarioInput.value);
+      if (errUsuario) { mostrarError(usuarioInput, errUsuario); errores = true; } 
+      else { limpiarError(usuarioInput); }
+
+      // Nombre
+      var errNombre = validarNombre(nombreInput.value);
+      if (errNombre) { mostrarError(nombreInput, errNombre); errores = true; } 
+      else { limpiarError(nombreInput); }
+
+      // Email
+      var errEmail = validarEmail(emailInput.value);
+      if (errEmail) { mostrarError(emailInput, errEmail); errores = true; } 
+      else { limpiarError(emailInput); }
+
+      // Contraseña
+      var errPass = validarPassword(passwordInput.value);
+      if (errPass) { mostrarError(passwordInput, errPass); errores = true; } 
+      else { limpiarError(passwordInput); }
+
+      // Confirmar contraseña
+      if (passwordInput.value !== confirmPasswordInput.value) {
+        mostrarError(confirmPasswordInput, "Las contraseñas no coinciden");
+        errores = true;
+      } else {
+        limpiarError(confirmPasswordInput);
+      }
+
+      if (errores) {
+        event.preventDefault(); // Bloquea envío si hay errores
+      }
+    });
+  }
+
+});
+// ]]>
+</script>
+</h:body>
+</html>

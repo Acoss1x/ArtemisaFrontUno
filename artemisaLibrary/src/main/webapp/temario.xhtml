@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:p="http://primefaces.org/ui" xml:lang="es" lang="es">
+
+<h:head>
+	<meta http-equiv="Content-Type"
+		content="application/xhtml+xml; charset=UTF-8" />
+	<title>Biblioteca Artemisa</title>
+	<link rel="icon" href="assets/iconoArtemisa.png" type="image/png" />
+	<link
+		href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+		rel="stylesheet" />
+	<link
+		href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+		rel="stylesheet"
+		integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+		crossorigin="anonymous" />
+	<script type="text/javascript"
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+		crossorigin="anonymous"></script>
+	<link id="tema-css" href="css/estiloClaro.css" rel="stylesheet" />
+</h:head>
+
+<h:body styleClass="background">
+	<header>
+		<nav class="barraMenu navbar navbar-expand-lg">
+			<div class="container-fluid">
+				<a class="navbar-brand" href="paginaprincipal.xhtml">
+					<img src="assets/logoArtemisa.png" class="img-fluid logoArtemisaBlanco" alt="Logo" />
+				</a>
+				<button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+					data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+					aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<div class="collapse navbar-collapse" id="navbarSupportedContent">
+					<ul class="navbar-nav me-auto mb-2 mb-lg-0 botonesMenu">
+						<li class="nav-item"><a class="nav-link btnMenu" href="temario.xhtml">Temario</a></li>
+						<li class="nav-item"><a class="nav-link btnMenu" href="problemas.xhtml">Problemas</a></li>
+						<li class="nav-item"><a class="nav-link btnMenu" href="libros.xhtml">Libros</a></li>
+						<li class="nav-item"><a class="nav-link btnMenu" href="links.xhtml">Links</a></li>
+						<li class="nav-item"><a class="nav-link btnMenu" href="eventos.xhtml">Eventos</a></li>
+						<li class="nav-item dropdown">
+							<a class="nav-link dropdown-toggle btnMenu" href="#" role="button"
+							   data-bs-toggle="dropdown" aria-expanded="false">Más</a>
+							<ul class="dropdown-menu">
+								<li><a class="dropdown-item" href="https://domjudgeacademicueb.com/public">DomJudge</a></li>
+								<li><a class="dropdown-item" href="https://www.codechef.com/">CodeChef</a></li>
+								<li><a class="dropdown-item" href="https://vjudge.net/group/cuevadelprofdiego">VJudge</a></li>
+								<li><a class="dropdown-item" href="https://onlinejudge.org/">Online Judge</a></li>
+							</ul>
+						</li>
+					</ul>
+					<div class="botonesDerecha">
+
+						<!-- Modal usuario solo visible para ADMIN -->
+						<h:panelGroup rendered="#{usuariosBean.usuarioLogueado.rol eq 'ADMIN'}">
+							<button class="btnir" id="openUserModalBtn">Modificar Usuario</button>
+
+							<div id="userModal" class="modal">
+								<div class="modal-content">
+									<span class="close" id="closeUserModalBtn">&times;</span>
+									<h2>Modificar Usuario</h2>
+
+									<h:form id="formModificarUsuario" styleClass="formlibro">
+										<div class="input-group mb-3">
+											<span class="input-group-text">ID</span>
+											<h:inputText value="#{usuariosBean.usuarioSeleccionado.id}" styleClass="form-control" />
+											<h:commandButton value="Cargar"
+												action="#{usuariosBean.buscarUsuarioPorId(usuariosBean.usuarioSeleccionado.id)}"
+												update="formModificarUsuario" styleClass="btn btn-secondary" />
+										</div>
+
+										<div class="input-group mb-3">
+											<span class="input-group-text">Nombre</span>
+											<h:inputText value="#{usuariosBean.usuarioSeleccionado.nombre}" styleClass="form-control" />
+										</div>
+
+										<div class="input-group mb-3">
+											<span class="input-group-text">Usuario</span>
+											<h:inputText value="#{usuariosBean.usuarioSeleccionado.usuario}" styleClass="form-control" />
+										</div>
+
+										<div class="input-group mb-3">
+											<span class="input-group-text">Rol</span>
+											<h:inputText value="#{usuariosBean.usuarioSeleccionado.rol}" styleClass="form-control" />
+										</div>
+
+										<div class="input-group mb-3">
+											<span class="input-group-text">Correo</span>
+											<h:inputText value="#{usuariosBean.usuarioSeleccionado.email}" styleClass="form-control" />
+										</div>
+
+										<h:commandButton value="Guardar Cambios"
+											action="#{usuariosBean.actualizarUsuario}"
+											update=":formUsuarios :formModificarUsuario"
+											styleClass="btn btn-success" />
+									</h:form>
+								</div>
+							</div>
+						</h:panelGroup>
+
+						<div class="form-check form-switch">
+							<input class="form-check-input btnMenu" type="checkbox" role="switch"
+								id="switchCheckChecked" checked="checked" />
+							<label class="form-check-label btnMenu" for="switchCheckChecked"></label>
+						</div>
+						<a class="nav-link btnMenu btnUsuario">
+							#{usuariosBean.usuarioLogueado.rol}
+						</a>
+						<h:form style="display:inline;">
+							<h:commandLink action="#{usuariosBean.cerrarSesion}" styleClass="nav-link btnMenu">
+								<img id="iconoLogout" src="assets/logOutClaro.png" class="img-fluid logOut" alt="Cerrar sesión" />
+							</h:commandLink>
+						</h:form>
+					</div>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<div class="container containerTemario">
+		<div class="tabs">
+			<h3 class="active">Todo el temario</h3>
+		</div>
+		<div class="tab-content">
+			<div class="active">
+				<h:form id="formTemas">
+					<p:messages id="msgs" autoUpdate="true" closable="true" />
+					<p:dataTable id="tablaTemas" value="#{temarioBean.temas}" var="t"
+						paginator="true" rows="10" lazy="false">
+
+						<p:column headerText="No.">
+							<h:outputText value="#{t.id}" />
+						</p:column>
+						<p:column headerText="Tema / Algoritmo">
+							<h:outputText value="#{t.algoritmo}" />
+						</p:column>
+						<p:column headerText="Tipo">
+							<h:outputText value="#{t.categoria}" />
+						</p:column>
+
+						<p:column headerText="Ir" exportable="false">
+							<p:commandButton value="Ir" icon="pi pi-search"
+								actionListener="#{temarioBean.seleccionarTema}"
+								update=":detalleDialog" oncomplete="PF('detalleWidget').show()">
+								<f:setPropertyActionListener
+									target="#{temarioBean.temaSeleccionado}" value="#{t}" />
+							</p:commandButton>
+						</p:column>
+
+					</p:dataTable>
+				</h:form>
+
+				<p:dialog id="detalleDialog" widgetVar="detalleWidget"
+					header="Detalle del Tema" modal="true" width="800" height="600"
+					closable="true" resizable="false">
+
+					<h:panelGroup rendered="#{not empty temarioBean.temaSeleccionado}">
+						<h2>#{temarioBean.temaSeleccionado.algoritmo}</h2>
+						<p>#{temarioBean.temaSeleccionado.contenido}</p>
+
+						<h3>Java</h3>
+						<pre><code>#{temarioBean.temaSeleccionado.java}</code></pre>
+
+						<h3>C++</h3>
+						<pre><code>#{temarioBean.temaSeleccionado.cpp}</code></pre>
+
+						<h3>Python</h3>
+						<pre><code>#{temarioBean.temaSeleccionado.python}</code></pre>
+					</h:panelGroup>
+				</p:dialog>
+			</div>
+			<div>
+				<p>TABLA 2</p>
+			</div>
+		</div>
+	</div>
+
+	<h:panelGroup rendered="#{usuariosBean.adminOrProfesor}">
+		<div class="contenedor-botones" style="margin: 20px 0;">
+			<p:commandButton value="Descargar PDF" icon="pi pi-file-pdf" styleClass="btndos">
+				<p:dataExporter type="pdf" target="tablaTemas" fileName="temas" />
+			</p:commandButton>
+
+			<h:commandButton value="+ Subir temario" id="openCreateModalBtn"
+				styleClass="btn btn-success" type="button" />
+
+			<h:commandButton value="Eliminar temario" id="openDeleteModalBtn"
+				styleClass="btn btn-success" type="button" />
+
+			<h:commandButton value="Actualizar temario" id="openUpdateModalBtn"
+				styleClass="btn btn-success" type="button" />
+		</div>
+	</h:panelGroup>
+
+	<div id="myModal" class="modal" style="display: none;">
+		<div class="modal-content">
+			<span class="close" id="closeModalBtn">&#215;</span>
+			<h2>Nuevo Temario</h2>
+			<h:form id="formCrear">
+				<div class="input-group mb-3">
+					<span class="input-group-text">Tema / Algoritmo</span>
+					<h:inputText value="#{temarioBean.temaNuevo.algoritmo}" styleClass="form-control" />
+				</div>
+				<div class="input-group mb-3">
+					<span class="input-group-text">Categoría</span>
+					<h:inputText value="#{temarioBean.temaNuevo.categoria}" styleClass="form-control" />
+				</div>
+				<div class="input-group mb-3">
+					<span class="input-group-text">Contenido</span>
+					<h:inputTextarea value="#{temarioBean.temaNuevo.contenido}" styleClass="form-control" />
+				</div>
+				<div class="input-group mb-3">
+					<span class="input-group-text">Java</span>
+					<h:inputTextarea value="#{temarioBean.temaNuevo.java}" styleClass="form-control" />
+				</div>
+				<div class="input-group mb-3">
+					<span class="input-group-text">C++</span>
+					<h:inputTextarea value="#{temarioBean.temaNuevo.cpp}" styleClass="form-control" />
+				</div>
+				<div class="input-group mb-3">
+					<span class="input-group-text">Python</span>
+					<h:inputTextarea value="#{temarioBean.temaNuevo.python}" styleClass="form-control" />
+				</div>
+				<h:commandButton value="Subir temario" styleClass="btn btn-success"
+					action="#{temarioBean.crearTema}" update=":formTemas:tablaTemas"
+					process="@form" ajax="false" />
+			</h:form>
+		</div>
+	</div>
+
+	<div id="deleteModal" class="modal" style="display: none;">
+		<div class="modal-content">
+			<span class="close" id="closeDeleteModalBtn">&#215;</span>
+			<h2>Eliminar Temario</h2>
+			<h:form id="formEliminar">
+				<div class="input-group mb-3">
+					<span class="input-group-text">ID del tema</span>
+					<h:inputText value="#{temarioBean.idEliminar}" styleClass="form-control" />
+				</div>
+				<h:commandButton value="Eliminar" styleClass="btn btn-danger"
+					action="#{temarioBean.eliminarTemaPorId}"
+					update=":formTemas:tablaTemas :formEliminar" />
+			</h:form>
+		</div>
+	</div>
+
+	<div id="updateModal" class="modal" style="display: none;">
+		<div class="modal-content">
+			<span class="close" id="closeUpdateModalBtn">&#215;</span>
+			<h2>Actualiza Temario</h2>
+			<h:form id="formActualizar">
+				<h:inputHidden value="#{temarioBean.temaSeleccionado.id}" />
+				<div class="input-group mb-3">
+					<span class="input-group-text">ID del tema</span>
+					<h:inputText value="#{temarioBean.temaSeleccionado.id}" styleClass="form-control no-validate" />
+					<h:commandButton value="Cargar" styleClass="btn btn-secondary"
+						action="#{temarioBean.buscarTemaPorId(temarioBean.temaSeleccionado.id)}"
+						update=":formActualizar" />
+				</div>
+				<div class="input-group mb-3">
+					<span class="input-group-text">Tema</span>
+					<h:inputText value="#{temarioBean.temaSeleccionado.algoritmo}" styleClass="form-control" />
+				</div>
+				<div class="input-group mb-3">
+					<span class="input-group-text">Categoría</span>
+					<h:inputText value="#{temarioBean.temaSeleccionado.categoria}" styleClass="form-control" />
+				</div>
+				<div class="input-group mb-3">
+					<span class="input-group-text">Contenido</span>
+					<h:inputTextarea value="#{temarioBean.temaSeleccionado.contenido}" styleClass="form-control" />
+				</div>
+				<div class="input-group mb-3">
+					<span class="input-group-text">Java</span>
+					<h:inputTextarea value="#{temarioBean.temaSeleccionado.java}" styleClass="form-control" />
+				</div>
+				<div class="input-group mb-3">
+					<span class="input-group-text">C++</span>
+					<h:inputTextarea value="#{temarioBean.temaSeleccionado.cpp}" styleClass="form-control" />
+				</div>
+				<div class="input-group mb-3">
+					<span class="input-group-text">Python</span>
+					<h:inputTextarea value="#{temarioBean.temaSeleccionado.python}" styleClass="form-control" />
+				</div>
+				<h:commandButton value="Actualizar" styleClass="btn btn-primary"
+					action="#{temarioBean.actualizarTema}"
+					update=":formActualizar :formTemas:tablaTemas" />
+			</h:form>
+		</div>
+	</div>
+
+	<footer class="footertxt border-top">
+		<div class="row">
+			<div class="text-center">Desarrollado por Felipe Acosta, Nataly Manrique, Santiago Muñoz y Gabriela Poveda.</div>
+		</div>
+		<div class="row">
+			<div class="text-center">
+				Proyecto Artemisa 2025
+				<a href="https://github.com/roca12/ArtemisaAngular">
+					<img id="iconoGithub" src="assets/githubIconClaro.png" alt="GitHub Icon"
+						class="iconGH tam-2x" width="32" height="32" />
+				</a>
+			</div>
+		</div>
+	</footer>
+
+
+
+	<script type="text/javascript">
+// <![CDATA[
+document.addEventListener("DOMContentLoaded", function() {
+    var switchTema = document.getElementById("switchCheckChecked");
+    var linkTema = document.getElementById("tema-css");
+    var iconoGithub = document.getElementById("iconoGithub");
+    var iconoLogout = document.getElementById("iconoLogout");
+
+    function aplicarTema(modo) {
+        if (modo === "oscuro") {
+            linkTema.href = "css/estiloOscuro.css";
+            iconoGithub.src = "assets/githubIconOscuro.png";
+            iconoLogout.src = "assets/logOutOscuro.png";
+            switchTema.checked = false;
+        } else {
+            linkTema.href = "css/estiloClaro.css";
+            iconoGithub.src = "assets/githubIconClaro.png";
+            iconoLogout.src = "assets/logOutClaro.png";
+            switchTema.checked = true;
+        }
+        localStorage.setItem("tema", modo);
+    }
+
+    var temaGuardado = localStorage.getItem("tema");
+    aplicarTema(temaGuardado || "claro");
+
+    switchTema.addEventListener("change", function() {
+        aplicarTema(switchTema.checked ? "claro" : "oscuro");
+    });
+
+    function configurarModal(openBtnId, modalId, closeBtnId) {
+        var openBtn = document.getElementById(openBtnId);
+        var modal = document.getElementById(modalId);
+        var closeBtn = document.getElementById(closeBtnId);
+
+        if (openBtn && modal && closeBtn) {
+            openBtn.onclick = function() { modal.style.display = "block"; };
+            closeBtn.onclick = function() { modal.style.display = "none"; };
+            window.addEventListener("click", function(event) {
+                if (event.target === modal) { modal.style.display = "none"; }
+            });
+        }
+    }
+
+    configurarModal("openCreateModalBtn", "myModal", "closeModalBtn");
+    configurarModal("openDeleteModalBtn", "deleteModal", "closeDeleteModalBtn");
+    configurarModal("openUpdateModalBtn", "updateModal", "closeUpdateModalBtn");
+    configurarModal("openUserModalBtn", "userModal", "closeUserModalBtn");
+
+    // VALIDACIONES DE CAMPOS TEXTO (CREAR Y ACTUALIZAR)
+    function aplicarValidaciones(formId) {
+        var form = document.getElementById(formId);
+        if (!form) return;
+
+        var camposTexto = Array.from(form.querySelectorAll("input[type='text'], textarea"))
+        .filter(c => !c.classList.contains("no-validate"));
+
+        function mostrarError(input, mensaje) {
+            var msg = input.nextElementSibling;
+            if (!msg || !msg.classList.contains("error-msg")) {
+                msg = document.createElement("span");
+                msg.classList.add("error-msg");
+                msg.style.color = "red";
+                msg.style.display = "block";
+                input.insertAdjacentElement("afterend", msg);
+            }
+            msg.textContent = mensaje;
+        }
+
+        function limpiarError(input) {
+            var msg = input.nextElementSibling;
+            if (msg && msg.classList.contains("error-msg")) {
+                msg.textContent = "";
+            }
+        }
+
+        function esTextoValido(valor) {
+            var soloEspacios = valor.trim().length === 0;
+            var soloNumeros = /^[0-9]+$/.test(valor);
+            var soloEspeciales = /^[^A-Za-z0-9]+$/.test(valor);
+            var especialYNumero = /^([^A-Za-z0-9][0-9]|[0-9][^A-Za-z0-9])$/.test(valor);
+            return !(soloEspacios || soloNumeros || soloEspeciales||especialYNumero);
+        }
+
+        form.addEventListener("submit", function(event) {
+            var errores = false;
+
+            camposTexto.forEach(function(campo) {
+                if (!esTextoValido(campo.value)) {
+                    mostrarError(campo, "Debe contener texto válido (no solo espacios, números o símbolos).");
+                    errores = true;
+                } else {
+                    limpiarError(campo);
+                }
+            });
+
+            if (errores) {
+                event.preventDefault(); // Bloquea envío si hay errores
+            }
+        });
+    }
+
+    // Aplicar validaciones tanto a Crear como a Actualizar
+    aplicarValidaciones("formCrear");
+    aplicarValidaciones("formActualizar");
+
+});
+// ]]>
+</script>
+
+</h:body>
+</html>

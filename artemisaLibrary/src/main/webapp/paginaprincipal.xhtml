@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:p="http://primefaces.org/ui" xml:lang="es" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml; charset=UTF-8" />
+<title>Biblioteca Artemisa</title>
+<link rel="icon" href="assets/iconoArtemisa.png" type="image/png" />
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+	rel="stylesheet" />
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+	rel="stylesheet"
+	integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+	crossorigin="anonymous" />
+<link xmlns="http://www.w3.org/2000/svg" />
+<script type="text/javascript"
+	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+	integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+	crossorigin="anonymous"></script>
+<link id="tema-css" href="css/estiloClaro.css" rel="stylesheet" />
+</head>
+<body class="background">
+	<header> <nav class="barraMenu navbar navbar-expand-lg">
+	<div class="container-fluid">
+		<a class="navbar-brand" href="paginaprincipal.xhtml"> <img
+			src="assets/logoArtemisa.png" class="img-fluid logoArtemisaBlanco"
+			alt="Logo" />
+		</a>
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+			data-bs-target="#navbarSupportedContent"
+			aria-controls="navbarSupportedContent" aria-expanded="false"
+			aria-label="Toggle navigation">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+		<div class="collapse navbar-collapse" id="navbarSupportedContent">
+			<ul class="navbar-nav me-auto mb-2 mb-lg-0 botonesMenu">
+				<li class="nav-item"><a class="nav-link btnMenu"
+					href="temario.xhtml">Temario</a></li>
+				<li class="nav-item"><a class="nav-link btnMenu"
+					href="problemas.xhtml">Problemas</a></li>
+				<li class="nav-item"><a class="nav-link btnMenu"
+					href="libros.xhtml">Libros</a></li>
+				<li class="nav-item"><a class="nav-link btnMenu"
+					href="links.xhtml">Links</a></li>
+				<li class="nav-item"><a class="nav-link btnMenu"
+					href="eventos.xhtml">Eventos</a></li>
+				<li class="nav-item dropdown"><a
+					class="nav-link dropdown-toggle btnMenu" href="#" role="button"
+					data-bs-toggle="dropdown" aria-expanded="false"> Más </a>
+					<ul class="dropdown-menu">
+						<li><a class="dropdown-item"
+							href="https://domjudgeacademicueb.com/public">DomJudge</a></li>
+						<li><a class="dropdown-item" href="https://www.codechef.com/">CodeChef</a></li>
+						<li><a class="dropdown-item"
+							href="https://vjudge.net/group/cuevadelprofdiego">VJudge</a></li>
+						<li><a class="dropdown-item" href="https://onlinejudge.org/">Online
+								Judge</a></li>
+					</ul></li>
+			</ul>
+			<div class="botonesDerecha">
+				<h:panelGroup rendered="#{usuariosBean.usuarioLogueado.rol eq 'ADMIN'}">
+        <button class="btnir" id="openModalBtn">Modificar Usuario</button>
+
+				<div id="userModal" class="modal">
+					<div class="modal-content">
+						<span class="close" id="closeModalBtn">&times;</span>
+
+						<form id="formModificarUsuario" class="formlibro">
+							<h2>Modificar Usuario</h2>
+
+							<div class="input-group">
+								<span class="input-group-text">Nombre</span> <input type="text"
+									class="form-control" name="nombre"
+									placeholder="Nombre del usuario"></input>
+							</div>
+
+							<div class="input-group">
+								<span class="input-group-text">Usuario</span> <input
+									type="email" class="form-control" name="correo"
+									placeholder="Correo electrónico"></input>
+							</div>
+
+							<div class="input-group">
+								<span class="input-group-text">Rol</span> <input type="text"
+									class="form-control" name="rol" placeholder="Ej. Administrador"></input>
+							</div>
+
+							<div class="input-group">
+								<span class="input-group-text">Correo</span> <input
+									type="password" class="form-control" name="contrasena"
+									placeholder="Nueva contraseña"></input>
+							</div>
+
+							<button type="submit" class="btn">Guardar Cambios</button>
+						</form>
+					</div>
+				</div>
+				</h:panelGroup>
+
+				<div class="form-check form-switch">
+					<input checked="checked" class="form-check-input btnMenu"
+						id="switchCheckChecked" role="switch" type="checkbox" /> <label
+						class="form-check-label btnMenu" for="switchCheckChecked"></label>
+				</div>
+			
+				<a class="nav-link btnMenu btnUsuario">
+					#{usuariosBean.usuarioLogueado.rol} </a> <a href="index.xhtml"
+					class="nav-link btnMenu"> <img alt="Cerrar sesión"
+					class="img-fluid logOut" id="iconoLogout" src="" />
+				</a>
+			</div>
+		</div>
+	</div>
+	</nav> </header>
+
+	<!-- ACABA EL MENU -->
+	<br />
+	<div class="mx-auto p-2" style="width: 200px;">
+		<img src="assets/logoArtemisaColor.png" alt="logoArtemisa" height="70"
+			width="auto" />
+	</div>
+
+	<div class="container text-center">
+		<div class="row justify-content-center align-items-start">
+			<div class="col-md-6 mb-4">
+				<div class="card cardBackground" style="width: 100%;">
+					<div class="card-body">
+						<img src="assets/languages.gif" height="100px"
+							class="card-img-top autoWidth" alt="..." />
+						<h5 class="card-title tituloCard">¿Qué habilidades voy a
+							mejorar?</h5>
+						<p class="card-text txtCard">Laborar y social</p>
+						<p class="descripCard">-Tu capacidad de resolver problemas
+
+ <br></br>-Mejorar tu lógica matemática
+
+ <br></br>-Escritura y sintaxis de código
+
+ <br></br>-Trabajo en equipo con tus compañeros
+
+ <br></br>-Promoción de conocimiento de algoritmos</p>
+						
+					</div>
+				</div>
+			</div>
+			<div class="col-md-6 mb-4">
+				<div class="card cardBackground" style="width: 100%;">
+					<div class="card-body">
+						<img src="assets/coding.gif" height="100px"
+							class="card-img-top autoWidth" alt="..." />
+						<h5 class="card-title tituloCard">¿Qué oportunidades
+							obtendré?</h5>
+						<p class="card-text txtCard">Enfrentando entrevistas de
+							trabajo para programadores</p>
+						<p class="descripCard">-Confianza al momento de programar
+
+ <br></br>-Resistencia al fracaso
+
+ <br></br>-Crecimiento de portafolio
+
+ <br></br>-Acceso a mas oportunidades laborales
+
+ <br></br>-Mejora a largo plazo de calidad de vida</p>
+						
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<br />
+	<br />
+
+	<!-- INICIA EL FOOTER-->
+	<footer class="footertxt border-top">
+	<div class="row">
+		<div class="text-center">Desarrollado por Felipe Acosta, Nataly
+			Manrique, Santiago Muñoz y Gabriela Poveda.</div>
+	</div>
+	<div class="row">
+		<div class="text-center">
+			Proyecto Artemisa 2025 <a
+				href="https://github.com/roca12/ArtemisaAngular"> <img
+				alt="GitHub Icon" class="iconGH tam-2x" height="32" id="iconoGithub"
+				src="assets/githubIconClaro.png" width="32" />
+			</a>
+		</div>
+	</div>
+	</footer>
+
+	<script type="text/javascript">
+    // <![CDATA[
+    document.addEventListener("DOMContentLoaded", function () {
+      var switchTema = document.getElementById('switchCheckChecked');
+      var linkTema = document.getElementById('tema-css');
+      var iconoGithub = document.getElementById('iconoGithub');
+      var iconoLogout = document.getElementById('iconoLogout');
+      var temaGuardado = localStorage.getItem('tema');
+      if (temaGuardado === 'oscuro') {
+        linkTema.href = 'css/estiloOscuro.css';
+        if (iconoGithub) iconoGithub.src = 'assets/githubIconOscuro.png';
+        if (iconoLogout) iconoLogout.src = 'assets/logOutOscuro.png';
+        switchTema.checked = false;
+      } else {
+        linkTema.href = 'css/estiloClaro.css';
+        if (iconoGithub) iconoGithub.src = 'assets/githubIconClaro.png';
+        if (iconoLogout) iconoLogout.src = 'assets/logOutClaro.png';
+        switchTema.checked = true;
+      }
+      switchTema.addEventListener('change', function () {
+        if (switchTema.checked) {
+          linkTema.href = 'css/estiloClaro.css';
+          if (iconoGithub) iconoGithub.src = 'assets/githubIconClaro.png';
+          if (iconoLogout) iconoLogout.src = 'assets/logOutClaro.png';
+          localStorage.setItem('tema', 'claro');
+        } else {
+          linkTema.href = 'css/estiloOscuro.css';
+          if (iconoGithub) iconoGithub.src = 'assets/githubIconOscuro.png';
+          if (iconoLogout) iconoLogout.src = 'assets/logOutOscuro.png';
+          localStorage.setItem('tema', 'oscuro');
+        }
+      }, false);
+    });
+    
+	  const openBtn = document.getElementById('openModalBtn');
+	  const modal = document.getElementById('userModal');
+	  const closeBtn = document.getElementById('closeModalBtn');
+
+	  openBtn.onclick = () => {
+	    modal.style.display = 'block';
+	  };
+
+	  closeBtn.onclick = () => {
+	    modal.style.display = 'none';
+	  };
+
+	  window.onclick = (e) => {
+	    if (e.target === modal) {
+	      modal.style.display = 'none';
+	    }
+	  };
+
+	  document.addEventListener('keydown', function(e) {
+	    if (e.key === "Escape") {
+	      modal.style.display = "none";
+	    }
+	  });
+
+	  document.getElementById('formModificarUsuario').addEventListener('submit', function(e) {
+	    e.preventDefault();
+	    alert('Cambios guardados (simulado)');
+	    modal.style.display = 'none';
+	  });
+    
+    // ]]>
+  </script>
+</body>
+</html>
